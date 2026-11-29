@@ -269,6 +269,14 @@ function drawMasthead(): void {
   hline(32, 144, 960, 2, INK);
 }
 
+// Three stacked rules: one thick line, then two thin lines, for a heavier
+// close under the footer. Total height 8px (3 + 2 gap + 1 + 2 gap + 1).
+function drawTripleRule(x: number, y: number, w: number, c: [number, number, number]): void {
+  hline(x, y, w, 3, c);
+  hline(x, y + 5, w, 1, c);
+  hline(x, y + 8, w, 1, c);
+}
+
 function drawBlock(bx: number, by: number, bw: number, s: Story): void {
   // red square bullet + dateline
   rect(bx, by + 2, 10, 10, RED);
@@ -313,8 +321,9 @@ function draw(): void {
   }
 
   // footer
-  const footerY = topY + 3 * rowH + 2 * rowGap + 6; // 168 + 804 + 32 + 6 = 1010
+  const footerY = topY + 3 * rowH + 2 * rowGap - 2; // 168 + 804 + 32 - 2 = 1002
   drawTextCentered(512, footerY, "COMPILED FROM WORLD NEWS REPORTS", 1, GRAY);
+  drawTripleRule(32, footerY + 11, W - 64, INK);
 }
 
 // ---------------------------------------------------------------- main
